@@ -1,57 +1,63 @@
 # Fortnite Founder Codes Checker
 
-Automatisiertes Tool zum Abrufen und Überprüfen von Fortnite Save the World (STW) Founder Codes über die Epic Games API.
+Automatisiertes Tool zum Abrufen von Fortnite Save the World (STW) Founder Codes.
 
-Dieses Repository basiert auf dem öffentlichen HTTPie-Guide zum Abrufen von Founder Codes.
+Das Script übernimmt so viel wie möglich für dich.
 
-## Voraussetzungen
-
-- Python 3.8+
-- `requests` Bibliothek
+## Installation
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Verwendung
+## Schnellstart (empfohlen)
 
-1. Gehe zu [Epic Games Login](https://epicgames.com) und logge dich ein.
-2. Besuche diesen Link, um einen Authorization Code zu erhalten:
-
-   ```
-   https://www.epicgames.com/id/api/redirect?clientId=ec684b8c687f479eadea3cb2ad83f5c6&responseType=code
-   ```
-
-3. Kopiere den `authorizationCode` Wert aus der JSON-Antwort (er läuft nach wenigen Sekunden ab – sei schnell!).
-
-4. Führe das Script aus:
+Einfach starten – das Script öffnet den Browser für dich:
 
 ```bash
-python check_codes.py --code DEIN_AUTHORIZATION_CODE
+python check_codes.py
 ```
 
-Optional kannst du den Code-Typ angeben (`epic` oder `xbox`):
+Dann:
+
+1. Im Browser einloggen (falls nötig)
+2. Den `authorizationCode` aus der JSON-Antwort **schnell** kopieren
+3. Im Terminal einfügen und Enter drücken
+
+Das Script prüft automatisch sowohl `epic` als auch `xbox` Codes.
+
+## Weitere Optionen
 
 ```bash
-python check_codes.py --code DEIN_CODE --type xbox
+# Code direkt mitgeben (wenn du ihn schon hast)
+python check_codes.py --code DEIN_CODE
+
+# Nur einen Typ prüfen
+python check_codes.py --type epic
+python check_codes.py --type xbox
+
+# Browser nicht öffnen
+python check_codes.py --no-browser
 ```
 
-## Was das Script macht
+## Was das Script alles macht
 
-1. Tauscht den Authorization Code gegen einen Access Token (mit dem öffentlichen Fortnite PC Client).
-2. Ruft die Friend Codes API ab.
-3. Zeigt vorhandene Codes an (falls vorhanden).
+- Öffnet die Auth-Seite automatisch im Browser
+- Fragt interaktiv nach dem Code (mit optionaler Clipboard-Unterstützung)
+- Tauscht den Code gegen Access Token + Account-ID
+- Ruft die Friend-Codes-API ab (epic + xbox)
+- Zeigt die Codes hübsch formatiert an
+- Gibt klare Fehlermeldungen, wenn der Code abgelaufen ist
 
 ## Wichtige Hinweise
 
-- Der Authorization Code ist nur wenige Sekunden gültig. Lade die Redirect-Seite ggf. neu und kopiere schnell.
-- 2FA kann Probleme verursachen – deaktiviere sie ggf. temporär während des Prozesses.
-- Dieses Tool speichert keine Credentials und sendet nichts an Dritte.
-- Nur für den eigenen Account verwenden.
-- Die Client-Credentials sind die öffentlichen des Fortnite PC Clients und ändern sich selten.
+- Der Authorization Code ist nur **wenige Sekunden** gültig → nach dem Öffnen der Seite schnell sein
+- Bei 2FA-Problemen: 2FA kurz deaktivieren, Vorgang durchführen, danach wieder aktivieren
+- Das Tool speichert **keine** Passwörter und sendet nichts an Dritte
+- Nur für den eigenen Account verwenden
 
 ## Disclaimer
 
-Dies ist ein inoffizielles Tool. Epic Games kann die Endpunkte jederzeit ändern. Nutzung auf eigenes Risiko. Keine Haftung für Account-Probleme oder gesperrte Codes.
+Inoffizielles Tool. Epic kann die Endpunkte jederzeit ändern. Nutzung auf eigenes Risiko.
 
 Basierend auf dem öffentlichen Guide und der Endpoint-Dokumentation von [LeleDerGrasshalmi/FortniteEndpointsDocumentation](https://github.com/LeleDerGrasshalmi/FortniteEndpointsDocumentation).
