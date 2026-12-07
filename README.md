@@ -2,52 +2,47 @@
 
 Automatisiertes Tool zum Abrufen von Fortnite Save the World (STW) Founder Codes.
 
-Das Script übernimmt so viel wie möglich für dich.
+Es gibt **zwei Wege**: eine schöne Web-Oberfläche oder das klassische Terminal-Script.
 
-## Installation
+---
+
+## Web-Oberfläche (empfohlen)
+
+Keine extra Dependencies nötig – nutzt nur die Python-Standardbibliothek.
 
 ```bash
-pip install -r requirements.txt
+python web_server.py
 ```
 
-## Schnellstart (empfohlen)
+Dann im Browser öffnen: **http://localhost:8765**
 
-Einfach starten – das Script öffnet den Browser für dich:
+1. Auf „Auth-Seite öffnen“ klicken
+2. Bei Epic einloggen und den `authorizationCode` **schnell** kopieren
+3. Code einfügen und auf „Codes abrufen“ klicken
+
+Das wars. Die Seite prüft automatisch epic- und xbox-Codes.
+
+---
+
+## Terminal-Script
 
 ```bash
+pip install -r requirements.txt   # nur einmal nötig
 python check_codes.py
 ```
 
-Dann:
+Das Script öffnet den Browser selbst und fragt interaktiv nach dem Code.
 
-1. Im Browser einloggen (falls nötig)
-2. Den `authorizationCode` aus der JSON-Antwort **schnell** kopieren
-3. Im Terminal einfügen und Enter drücken
-
-Das Script prüft automatisch sowohl `epic` als auch `xbox` Codes.
-
-## Weitere Optionen
+### Optionen
 
 ```bash
-# Code direkt mitgeben (wenn du ihn schon hast)
 python check_codes.py --code DEIN_CODE
-
-# Nur einen Typ prüfen
 python check_codes.py --type epic
 python check_codes.py --type xbox
-
-# Browser nicht öffnen
 python check_codes.py --no-browser
 ```
 
-## Was das Script alles macht
-
-- Öffnet die Auth-Seite automatisch im Browser
-- Fragt interaktiv nach dem Code (mit optionaler Clipboard-Unterstützung)
-- Tauscht den Code gegen Access Token + Account-ID
-- Ruft die Friend-Codes-API ab (epic + xbox)
-- Zeigt die Codes hübsch formatiert an
-- Gibt klare Fehlermeldungen, wenn der Code abgelaufen ist
+---
 
 ## Wichtige Hinweise
 
