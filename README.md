@@ -2,57 +2,54 @@
 
 Automatisiertes Tool zum Abrufen von Fortnite Save the World (STW) Founder Codes.
 
-Es gibt **zwei Wege**: eine schöne Web-Oberfläche oder das klassische Terminal-Script.
+## Web-Version (GitHub Pages)
+
+Sobald GitHub Pages aktiviert ist, erreichst du die Seite unter:
+
+**https://robfreak.github.io/fortnite-founder-codes-checker/**
+
+### Pages aktivieren (einmalig)
+
+1. Gehe ins Repository → **Settings** → **Pages**
+2. Unter **Source** wähle **Deploy from a branch**
+3. Branch: `main`
+4. Folder: `/docs`
+5. Speichern
+
+Nach 1–2 Minuten ist die Seite live.
+
+> **Hinweis:** Wegen CORS-Beschränkungen von Epic funktioniert der direkte API-Aufruf im Browser oft nicht. Die Seite zeigt dann fertige `curl`-Befehle und den Link zur lokalen Version an.
 
 ---
 
-## Web-Oberfläche (empfohlen)
-
-Keine extra Dependencies nötig – nutzt nur die Python-Standardbibliothek.
+## Lokale Web-Oberfläche (empfohlen – funktioniert immer)
 
 ```bash
 python web_server.py
 ```
 
-Dann im Browser öffnen: **http://localhost:8765**
+Dann öffnen: **http://localhost:8765**
 
-1. Auf „Auth-Seite öffnen“ klicken
-2. Bei Epic einloggen und den `authorizationCode` **schnell** kopieren
-3. Code einfügen und auf „Codes abrufen“ klicken
-
-Das wars. Die Seite prüft automatisch epic- und xbox-Codes.
+Hier gibt es keine CORS-Probleme, weil der kleine Python-Server als Proxy dient.
 
 ---
 
 ## Terminal-Script
 
 ```bash
-pip install -r requirements.txt   # nur einmal nötig
+pip install -r requirements.txt
 python check_codes.py
-```
-
-Das Script öffnet den Browser selbst und fragt interaktiv nach dem Code.
-
-### Optionen
-
-```bash
-python check_codes.py --code DEIN_CODE
-python check_codes.py --type epic
-python check_codes.py --type xbox
-python check_codes.py --no-browser
 ```
 
 ---
 
 ## Wichtige Hinweise
 
-- Der Authorization Code ist nur **wenige Sekunden** gültig → nach dem Öffnen der Seite schnell sein
+- Der Authorization Code ist nur **wenige Sekunden** gültig
 - Bei 2FA-Problemen: 2FA kurz deaktivieren, Vorgang durchführen, danach wieder aktivieren
-- Das Tool speichert **keine** Passwörter und sendet nichts an Dritte
+- Das Tool speichert **keine** Passwörter
 - Nur für den eigenen Account verwenden
 
 ## Disclaimer
 
 Inoffizielles Tool. Epic kann die Endpunkte jederzeit ändern. Nutzung auf eigenes Risiko.
-
-Basierend auf dem öffentlichen Guide und der Endpoint-Dokumentation von [LeleDerGrasshalmi/FortniteEndpointsDocumentation](https://github.com/LeleDerGrasshalmi/FortniteEndpointsDocumentation).
