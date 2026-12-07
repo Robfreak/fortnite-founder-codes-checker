@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fortnite Founder Codes Checker</title>
+  <meta name="description" content="STW Founder Codes über die Epic Games API abrufen">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Fortnite Founder Codes</h1>
+      <p class="subtitle">STW Founder Codes Checker</p>
+    </header>
+
+    <section class="card step">
+      <div class="step-number">1</div>
+      <h2>Auth-Seite öffnen</h2>
+      <p>Klicke auf den Button. Melde dich bei Epic an und <strong>kopiere schnell</strong> den Wert von <code>authorizationCode</code> aus der JSON-Antwort.</p>
+      <button id="openAuth" class="btn primary">Auth-Seite öffnen</button>
+      <p class="hint">Der Code läuft nach wenigen Sekunden ab!</p>
+    </section>
+
+    <section class="card step">
+      <div class="step-number">2</div>
+      <h2>Code einfügen & prüfen</h2>
+      <input type="text" id="authCode" placeholder="authorizationCode hier einfügen…" autocomplete="off" spellcheck="false" />
+      <div class="options">
+        <label><input type="radio" name="codeType" value="both" checked /> Beide (epic + xbox)</label>
+        <label><input type="radio" name="codeType" value="epic" /> Nur epic</label>
+        <label><input type="radio" name="codeType" value="xbox" /> Nur xbox</label>
+      </div>
+      <button id="checkBtn" class="btn primary" disabled>Codes abrufen</button>
+    </section>
+
+    <section class="card" id="result" hidden>
+      <h2>Ergebnis</h2>
+      <div id="status"></div>
+      <div id="codes"></div>
+      <div id="fallback" hidden></div>
+    </section>
+
+    <section class="card info">
+      <h2>Hinweis zu GitHub Pages</h2>
+      <p>Weil Epic CORS blockiert, funktionieren die API-Aufrufe aus dem Browser oft nicht. In dem Fall zeigt die Seite fertige <code>curl</code>-Befehle und verweist auf die lokale Version.</p>
+      <p>Für die vollautomatische Variante ohne CORS-Probleme:</p>
+      <pre>python web_server.py</pre>
+      <p class="small"><a href="https://github.com/Robfreak/fortnite-founder-codes-checker" target="_blank">GitHub Repository</a></p>
+    </section>
+
+    <footer>
+      <p>Nur für den eigenen Account. Keine Credentials werden gespeichert.</p>
+      <p class="small">Inoffizielles Tool</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
