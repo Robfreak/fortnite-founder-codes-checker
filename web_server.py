@@ -13,6 +13,7 @@ from http.server import HTTPServer, SimpleHTTPRequestHandler
 import json
 import urllib.request
 import urllib.error
+import urllib.parse
 import base64
 import os
 import sys
@@ -32,7 +33,6 @@ class Handler(SimpleHTTPRequestHandler):
         super().__init__(*args, directory=str(WEB_DIR), **kwargs)
 
     def log_message(self, format, *args):
-        # Ruhigeres Logging
         sys.stderr.write("[%s] %s\n" % (self.log_date_time_string(), format % args))
 
     def do_OPTIONS(self):
@@ -50,7 +50,6 @@ class Handler(SimpleHTTPRequestHandler):
         if self.path.startswith("/api/codes"):
             self._handle_codes()
         else:
-            # Statische Dateien aus web/
             super().do_GET()
 
     def _cors_headers(self):
@@ -58,7 +57,7 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
 
-    def _json_response(self, status: int, data: dict):
+    def _json_response(self, status: int, data):
         body = json.dumps(data).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json")
@@ -100,15 +99,13 @@ class Handler(SimpleHTTPRequestHandler):
             try:
                 err_body = json.loads(e.read().decode())
             except Exception:
-                err_body = {"error": e.reason}
+                err_body = {"error": str(e.reason)}
             return self._json_response(e.code, err_body)
         except Exception as e:
             return self._json_response(500, {"error": str(e)})
 
     def _handle_codes(self):
-        from urllib.parse import urlparse, parse_qs
-
-        qs = parse_qs(urlparse(self.path).query)
+        qs = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
         account_id = qs.get("account_id", [None])[0]
         code_type = qs.get("type", ["epic"])[0]
 
@@ -134,21 +131,20 @@ class Handler(SimpleHTTPRequestHandler):
             try:
                 err_body = json.loads(e.read().decode())
             except Exception:
-                err_body = {"error": e.reason}
+                err_body = {"error": str(e.reason)}
             return self._json_response(e.code, err_body)
         except Exception as e:
             return self._json_response(500, {"error": str(e)})
 
 
 def main():
-    import urllib.parse  # für quote im Token-Handler
-
-    os.chdir(WEB_DIR)  # nicht wirklich nötig, aber sauber
-
     server = HTTPServer(("127.0.0.1", PORT), Handler)
-    print(f"\n  Fortnite Founder Codes Checker")
-    print(f"  → http://localhost:{PORT}\n")
-    print("  Drücke Ctrl+C zum Beenden.\n")
+    print()
+    print("  Fortnite Founder Codes Checker")
+    print(f"  → http://localhost:{PORT}")
+    print()
+    print("  Drücke Ctrl+C zum Beenden.")
+    print()
     try:
         server.serve_forever()
     except KeyboardInterrupt:
