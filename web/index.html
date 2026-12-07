@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fortnite Founder Codes Checker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Fortnite Founder Codes</h1>
+      <p class="subtitle">STW Founder Codes automatisch abrufen</p>
+    </header>
+
+    <section class="card step" id="step1">
+      <div class="step-number">1</div>
+      <h2>Anmeldung bei Epic</h2>
+      <p>Klicke auf den Button. Es öffnet sich die Epic-Auth-Seite. Melde dich an und <strong>kopiere schnell</strong> den Wert von <code>authorizationCode</code> aus der JSON-Antwort.</p>
+      <button id="openAuth" class="btn primary">Auth-Seite öffnen</button>
+      <p class="hint">Der Code läuft nach wenigen Sekunden ab – sei schnell!</p>
+    </section>
+
+    <section class="card step" id="step2">
+      <div class="step-number">2</div>
+      <h2>Authorization Code einfügen</h2>
+      <input type="text" id="authCode" placeholder="authorizationCode hier einfügen…" autocomplete="off" spellcheck="false" />
+      <div class="options">
+        <label><input type="radio" name="codeType" value="both" checked /> Beide (epic + xbox)</label>
+        <label><input type="radio" name="codeType" value="epic" /> Nur epic</label>
+        <label><input type="radio" name="codeType" value="xbox" /> Nur xbox</label>
+      </div>
+      <button id="checkBtn" class="btn primary" disabled>Codes abrufen</button>
+    </section>
+
+    <section class="card" id="result" hidden>
+      <h2>Ergebnis</h2>
+      <div id="status"></div>
+      <div id="codes"></div>
+    </section>
+
+    <footer>
+      <p>Nur für den eigenen Account. Keine Credentials werden gespeichert.</p>
+      <p class="small">Inoffizielles Tool · Basierend auf öffentlichen Epic-Endpunkten</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
