@@ -92,7 +92,7 @@ checkBtn.addEventListener("click", async () => {
           const main = typeof entry === "object"
             ? (entry.code || entry.friendCode || entry.codeValue || JSON.stringify(entry))
             : entry;
-          li.innerHTML = '<div class="label">' + t + '</div>' + escapeHtml(String(main));
+          li.textContent = String(main);
           ul.appendChild(li);
         });
 
@@ -102,7 +102,7 @@ checkBtn.addEventListener("click", async () => {
 
     if (!found) {
       statusEl.className = "";
-      statusEl.innerHTML = "<strong>Keine Codes gefunden.</strong><br><span style=\"color:var(--muted);font-size:0.9rem\">Mögliche Gründe: Keine Founder-Edition, Codes bereits verbraucht oder nie generiert.</span>";
+      statusEl.textContent = "Keine Codes gefunden. Mögliche Gründe: Keine Founder-Edition, Codes bereits verbraucht oder nie generiert.";
     } else {
       statusEl.className = "success";
       statusEl.textContent = "Fertig – Codes für " + (displayName || "deinen Account");
@@ -124,9 +124,9 @@ function showFallback(code, type) {
 
   let html = "<p style=\"margin-top:1.25rem;color:var(--muted);font-size:0.9rem\">Weil GitHub Pages keine Backend-Proxy erlaubt und Epic CORS blockiert, kannst du die Befehle manuell im Terminal ausführen:</p>";
   html += "<p style=\"margin-top:1rem;font-size:0.85rem;color:var(--muted)\">1. Token holen:</p>";
-  html += "<pre>curl -X POST \"https://account-public-service-prod.ol.epicgames.com/account/api/oauth/token\" \\\n  -u \"" + CLIENT_ID + ":" + CLIENT_SECRET + "\" \\\n  -H \"Content-Type: application/x-www-form-urlencoded\" \\\n  -d \"grant_type=authorization_code&code=" + escapeHtml(code) + "\"</pre>";
+  html += "<pre>curl -X POST \"https://account-public-service-prod.ol.epicgames.com/account/api/oauth/token\" \\\n  -u \"" + CLIENT_ID + ":" + CLIENT_SECRET + "\" \\\n  -H \"Content-Type: application/x-www-form-urlencoded\" \\\n  -d \"grant_type=authorization_code&code=" + code + "\"</pre>";
 
-  html += "<p style=\"margin-top:1rem;font-size:0.85rem;color:var(--muted)\">2. Aus der Antwort <code>access_token</code> und <code>account_id</code> kopieren und dann:</p>";
+  html += "<p style=\"margin-top:1rem;font-size:0.85rem;color:var(--muted)\">2. Aus der Antwort access_token und account_id kopieren und dann:</p>";
 
   types.forEach((t) => {
     html += "<pre>curl -H \"Authorization: Bearer DEIN_ACCESS_TOKEN\" \\\n  \"https://fngw-mcp-gc-livefn.ol.epicgames.com/fortnite/api/game/v2/friendcodes/DEINE_ACCOUNT_ID/" + t + "\"</pre>";
@@ -134,15 +134,7 @@ function showFallback(code, type) {
 
   html += "<p style=\"margin-top:1.25rem;font-size:0.9rem\"><strong>Bessere Alternative:</strong><br>Lade das Repo und starte die lokale Version (kein CORS-Problem):</p>";
   html += "<pre>git clone https://github.com/Robfreak/fortnite-founder-codes-checker.git\ncd fortnite-founder-codes-checker\npython web_server.py</pre>";
-  html += "<p style=\"font-size:0.85rem;color:var(--muted)\">Dann öffne <code>http://localhost:8765</code></p>";
+  html += "<p style=\"font-size:0.85rem;color:var(--muted)\">Dann öffne http://localhost:8765</p>";
 
   fallbackEl.innerHTML = html;
-}
-
-function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, "&")
-    .replace(/</g, "<")
-    .replace(/>/g, ">")
-    .replace(/"/g, """);
 }
