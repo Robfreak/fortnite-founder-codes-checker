@@ -4,18 +4,12 @@ const AUTH_URL = `https://www.epicgames.com/id/api/redirect?clientId=${CLIENT_ID
 const TOKEN_URL = "https://account-public-service-prod.ol.epicgames.com/account/api/oauth/token";
 const CODES_BASE = "https://fngw-mcp-gc-livefn.ol.epicgames.com/fortnite/api/game/v2/friendcodes";
 
-const openAuthBtn = document.getElementById("openAuth");
 const authCodeInput = document.getElementById("authCode");
 const checkBtn = document.getElementById("checkBtn");
 const resultSection = document.getElementById("result");
 const statusEl = document.getElementById("status");
 const codesEl = document.getElementById("codes");
 const fallbackEl = document.getElementById("fallback");
-
-openAuthBtn.addEventListener("click", () => {
-  window.open(AUTH_URL, "_blank", "noopener,noreferrer");
-  authCodeInput.focus();
-});
 
 authCodeInput.addEventListener("input", () => {
   checkBtn.disabled = authCodeInput.value.trim().length < 10;
@@ -39,7 +33,6 @@ checkBtn.addEventListener("click", async () => {
   checkBtn.disabled = true;
 
   try {
-    // Versuch 1: Direkter Call (scheitert meist an CORS)
     const basic = btoa(`${CLIENT_ID}:${CLIENT_SECRET}`);
     const body = new URLSearchParams({
       grant_type: "authorization_code",
@@ -117,8 +110,6 @@ checkBtn.addEventListener("click", async () => {
     console.error(err);
     statusEl.className = "error";
     statusEl.textContent = "API-Aufruf blockiert (CORS) oder Code abgelaufen.";
-
-    // Fallback: fertige curl-Befehle anzeigen
     showFallback(code, type);
   } finally {
     checkBtn.disabled = false;
