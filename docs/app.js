@@ -11,17 +11,20 @@ const statusEl = document.getElementById("status");
 const codesEl = document.getElementById("codes");
 const fallbackEl = document.getElementById("fallback");
 
-authCodeInput.addEventListener("input", () => {
-  checkBtn.disabled = authCodeInput.value.trim().length < 10;
-});
-
 authCodeInput.addEventListener("keydown", (e) => {
-  if (e.key === "Enter" && !checkBtn.disabled) checkBtn.click();
+  if (e.key === "Enter") checkBtn.click();
 });
 
 checkBtn.addEventListener("click", async () => {
   const code = authCodeInput.value.trim();
-  if (!code) return;
+  if (!code) {
+    resultSection.hidden = false;
+    statusEl.className = "error";
+    statusEl.textContent = "Bitte zuerst den Authorization Code einfügen.";
+    codesEl.innerHTML = "";
+    fallbackEl.hidden = true;
+    return;
+  }
 
   const type = document.querySelector('input[name="codeType"]:checked').value;
 
