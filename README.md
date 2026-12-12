@@ -2,23 +2,21 @@
 
 Automatisiertes Tool zum Abrufen von Fortnite Save the World (STW) Founder Codes.
 
-## Web-Version (GitHub Pages)
+## Web-Version (GitHub Pages + Actions)
 
-Sobald GitHub Pages aktiviert ist, erreichst du die Seite unter:
+Die Seite wird automatisch per GitHub Actions deployed.
 
-**https://robfreak.github.io/fortnite-founder-codes-checker/**
+**Live:** https://robfreak.github.io/fortnite-founder-codes-checker/
 
-### Pages aktivieren (einmalig)
+### Pages-Quelle umstellen (einmalig)
 
-1. Gehe ins Repository → **Settings** → **Pages**
-2. Unter **Source** wähle **Deploy from a branch**
-3. Branch: `main`
-4. Folder: `/docs`
-5. Speichern
+1. Repository → **Settings** → **Pages**
+2. Source auf **GitHub Actions** stellen (nicht mehr "Deploy from a branch")
+3. Speichern
 
-Nach 1–2 Minuten ist die Seite live.
+Danach wird bei jedem Push auf `main` automatisch deployed.
 
-> **Hinweis:** Wegen CORS-Beschränkungen von Epic funktioniert der direkte API-Aufruf im Browser oft nicht. Die Seite zeigt dann fertige `curl`-Befehle und den Link zur lokalen Version an.
+> **Hinweis:** Wegen CORS-Beschränkungen von Epic funktioniert der direkte API-Aufruf im Browser oft nicht. Die Seite zeigt dann fertige `curl`-Befehle und verweist auf die lokale Version.
 
 ---
 
