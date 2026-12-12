@@ -104,10 +104,20 @@ pre {
   cursor: pointer;
   transition: all 0.15s ease;
   width: 100%;
+  text-decoration: none;
+  text-align: center;
 }
 
-.btn.primary { background: var(--accent); color: #000; }
-.btn.primary:hover:not(:disabled) { background: var(--accent-hover); }
+.btn.primary {
+  background: var(--accent);
+  color: #000;
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  color: #000;
+}
+
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
 input[type="text"] {
@@ -172,7 +182,7 @@ footer {
 
 footer .small { margin-top: 0.35rem; opacity: 0.7; }
 
-a { color: var(--accent); }
+a:not(.btn) { color: var(--accent); }
 
 @media (max-width: 480px) {
   body { padding: 1.25rem 0.75rem; }
